@@ -1,0 +1,49 @@
+<div class="container">
+  <div class="header">IT 10-2</div>
+
+  <div *ngIf="isLoading" class="loading">
+    กำลังโหลดผลการสอบ...
+  </div>
+
+  <div *ngIf="!isLoading && examResult" class="content">
+    <div class="user-info">
+      <div class="user-info-row">
+        <label>ชื่อ-สกุล:</label>
+        <span>{{ examResult.firstName }}</span>
+        <span>{{ examResult.lastName }}</span>
+      </div>
+    </div>
+
+    <div class="exam-container">
+      <div class="question" *ngFor="let question of questions; let i = index">
+        <div class="question-text">{{ i + 1 }}. {{ question.questionText }}</div>
+        <div class="options">
+          <div 
+            [class]="getOptionClass(question.id, option.id)"
+            *ngFor="let option of question.options">
+            <input 
+              type="radio" 
+              [checked]="isOptionSelected(question.id, option.id)"
+              disabled>
+            <label>{{ option.optionText }}</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-section">
+      <div class="result-text">คุณ {{ examResult.firstName }} {{ examResult.lastName }} สอบได้คะแนน:</div>
+      <div class="score-text">{{ examResult.score }}/{{ examResult.totalQuestions }}</div>
+    </div>
+
+    <div class="footer">
+      <button class="retry-btn" (click)="retryExam()">สอบอีกครั้ง</button>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+</div>
+
+

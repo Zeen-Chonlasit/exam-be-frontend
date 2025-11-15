@@ -1,0 +1,49 @@
+<div class="container">
+  <div class="header">IT 10-1</div>
+
+  <div class="user-info">
+    <div class="user-info-row">
+      <label>ชื่อ-สกุล:</label>
+      <input type="text" [(ngModel)]="firstName" placeholder="ชื่อ" class="name-input">
+      <input type="text" [(ngModel)]="lastName" placeholder="นามสกุล" class="name-input">
+    </div>
+  </div>
+
+  <div class="exam-container" *ngIf="!isLoading && questions.length > 0">
+    <div class="question" *ngFor="let question of questions; let i = index">
+      <div class="question-text">{{ i + 1 }}. {{ question.questionText }}</div>
+      <div class="options">
+        <div 
+          class="option" 
+          [class.selected]="isOptionSelected(question.id, option.id)"
+          *ngFor="let option of question.options"
+          (click)="onAnswerSelected(question.id, option.id)">
+          <input 
+            type="radio" 
+            [name]="'question_' + question.id" 
+            [value]="option.id"
+            [checked]="isOptionSelected(question.id, option.id)"
+            (change)="onAnswerSelected(question.id, option.id)">
+          <label>{{ option.optionText }}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="isLoading && questions.length === 0">
+    กำลังโหลดข้อสอบ...
+  </div>
+
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <button 
+    class="submit-btn" 
+    (click)="submitExam()" 
+    [disabled]="isLoading">
+    {{ isLoading ? 'กำลังส่ง...' : 'ส่งข้อสอบ' }}
+  </button>
+</div>
+
+
